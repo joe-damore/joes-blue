@@ -23,6 +23,10 @@ fi
 dnf5 -y install bluez kitty fastfetch zsh direnv ssh-audit
 # dnf5 -y install shfmt
 
+
+# Install FUSE. Required for AppImages.
+dnf5 -y install fuse fuse-libs
+
 # Install dev tools (TODO: Move these to special "Developer" edition or similar)
 dnf5 -y install ansible krusader
 
