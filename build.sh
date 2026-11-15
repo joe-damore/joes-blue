@@ -53,6 +53,7 @@ dnf5 -y install thunderbird kdiff3 kompare krename
 
 dnf5 -y install wl-clipboard
 dnf5 -y install wireless-regdb
+dnf5 -y install steam-devices
 
 # Install mise-en-place (TODO: Move this to special "Developer" edition or similar)
 dnf5 -y copr enable jdxcode/mise
