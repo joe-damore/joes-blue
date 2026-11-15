@@ -7,7 +7,7 @@ set -ouex pipefail
 # still requires it for manifest generation during ISO/disk image builds.
 # See: https://fedoraproject.org/wiki/Changes/Drop_PLATFORM_ID
 if ! grep -q PLATFORM_ID /etc/os-release 2>/dev/null; then
-    echo 'PLATFORM_ID="platform:f44"' >> /etc/os-release
+    echo 'PLATFORM_ID="platform:f45"' >> /etc/os-release
 fi
 
 ### Install packages
