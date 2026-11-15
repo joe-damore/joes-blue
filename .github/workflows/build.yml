@@ -110,9 +110,13 @@ jobs:
         with:
           containerfiles: |
             ./Containerfile
+          # Select the Containerfile target: `nvidia` bakes in the drivers,
+          # `default` is the plain image (and never pulls the NVIDIA akmods).
+          extra-args: |
+            --target=${{ matrix.variant == 'nvidia' && 'nvidia' || 'default' }}
           build-args: |
             BASE_IMAGE_NAME=kinoite
-            BASE_IMAGE_VARIANT=${{ matrix.variant == 'default' && 'main' || 'nvidia' }}
+            BASE_IMAGE_VARIANT=main
           # Postfix image name with -custom to make it a little more descriptive
           # Syntax: https://docs.github.com/en/actions/learn-github-actions/expressions#format
           image: ${{ env.IMAGE_NAME }}

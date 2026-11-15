@@ -100,3 +100,25 @@ systemctl enable libvirtd
 systemctl enable bluetooth
 systemctl enable nix.mount
 systemctl enable nix-daemon
+
+### NVIDIA drivers
+## Only installed for the `nvidia` build target (see Containerfile). The akmods
+## RPMs are bind-mounted at /tmp/akmods-rpms and never end up in the image.
+if [[ "${ENABLE_NVIDIA:-0}" == "1" ]]; then
+    AKMODNV_PATH=/tmp/akmods-rpms
+
+    ## Kernel this image ships. The installer looks for a kmod-nvidia built for
+    ## exactly this version and fails the build if none is present.
+    KERNEL_VERSION="$(rpm -q --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}' kernel-core)"
+
+    ## IMAGE_NAME is the desktop family the installer expects (kinoite), not the
+    ## name this image is published under.
+    IMAGE_NAME="${BASE_IMAGE_NAME:-kinoite}" \
+        "${AKMODNV_PATH}/ublue-os/nvidia-install.sh"
+
+    ## NVIDIA must be in the initramfs for early KMS.
+    export DRACUT_NO_XATTR=1
+    dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible --add ostree \
+        -f "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+    chmod 0600 "/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
+fi
