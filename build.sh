@@ -27,6 +27,9 @@ dnf5 -y install bluez kitty fastfetch zsh direnv ssh-audit
 # Install FUSE. Required for AppImages.
 dnf5 -y install fuse fuse-libs
 
+# Install Android dev tools
+dnf5 -y install android-tools
+
 # Install dev tools (TODO: Move these to special "Developer" edition or similar)
 dnf5 -y install ansible krusader
 
